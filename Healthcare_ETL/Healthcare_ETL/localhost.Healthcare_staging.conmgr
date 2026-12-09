@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.Healthcare_staging"
+  DTS:DTSID="{6C3660DB-9B43-46CF-AC4F-1D724AD53A2E}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=Healthcare_staging;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{6C3660DB-9B43-46CF-AC4F-1D724AD53A2E}localhost.Healthcare_staging;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
