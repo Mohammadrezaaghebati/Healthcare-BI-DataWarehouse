@@ -23,38 +23,37 @@ This project is an end-to-end Business Intelligence and Data Warehousing solutio
 - **Data Visualization:** Power BI Desktop (*Planned*)
 - **Version Control:** Git & GitHub Desktop
 
-### 🏗️ Data Architecture & Engineering Challenges Solved (Phases 1 – 5A)
-The complete **Staging Layer (`Healthcare_staging`)** has been ingested and validated for both datasets, and the **Data Warehouse Star Schema (`Healthcare_DW`)** DDL architecture has been provisioned:
+### 🏗️ Data Architecture & Engineering Challenges Solved (Phases 1 – 5B)
+The complete **Staging Layer (`Healthcare_staging`)** has been ingested and validated, and all **5 Dimension tables** in the core **Data Warehouse (`Healthcare_DW`)** have been populated and verified:
 
 - **Resolving Granularity Mismatch via Conformed Dimensions:** Designed a multi-fact Star Schema (`Fact_Patient_Survey` and `Fact_Inpatient_Quality`) bridged via Conformed Dimensions (`Dim_Geography` and `Dim_Date` with Role-Playing Date keys) to reconcile hospital-level periodic surveys with county-level annual clinical rates.
 - **Staging Layer Implementation (`Healthcare_staging`):**
   - **Data Integrity & Schema Design:** Utilized `NVARCHAR` across IDs (`FacilityID`, `Zipcode`) to preserve leading zeros, and stored raw metrics as strings to safely ingest non-numeric values (e.g., `"Not Applicable"`) without SSIS runtime failures.
   - **CSV Parsing & Delimiter Handling:** Configured double-quote (`"`) Text Qualifiers in the Flat File Connection Manager to accurately parse multi-comma text descriptions.
   - **Unicode Standardization:** Implemented `Data Conversion` transformations to convert ANSI (`DT_STR`) flat file streams into Unicode (`DT_WSTR`) compatible with SQL Server `NVARCHAR` columns.
-  - **Memory & Buffer Optimization:** Eliminated wide, unnecessary text columns directly at the `Flat File Source` before reaching the blocking `Sort` transformation. This prevented memory buffer overflow (Disk Spooling) and reduced execution time from 20+ minutes to **under 1 second**.
+  - **Memory & Buffer Optimization:** Eliminated wide, unnecessary text columns directly at the `Flat File Source` before reaching the blocking `Sort` transformation, preventing memory buffer overflow (Disk Spooling) and reducing execution time from 20+ minutes to **under 1 second**.
   - **Idempotent Loads:** Integrated `Execute SQL Task` blocks in the Control Flow (`Sequence Containers`) to `TRUNCATE` staging tables prior to each ingestion run.
-- **Data Warehouse Schema Provisioning (`Healthcare_DW`):**
-  - Engineered 5 Dimension tables (`Dim_Geography`, `Dim_Date`, `Dim_Facility`, `Dim_Measure`, `Dim_PQI_Measure`) with auto-incrementing **Surrogate Keys** (`IDENTITY(1,1)`) and 2 Fact tables (`Fact_Patient_Survey`, `Fact_Inpatient_Quality`) with strongly typed numeric metrics (`INT`, `DECIMAL`) and Foreign Key constraints.
-  - Profiled cross-dataset geographic anomalies (casing mismatches such as `ALBANY` vs. `Albany`, and state-level roll-up rows `'Statewide'`) to prepare for cleansing pipelines.
+- **Data Warehouse Dimension Loading & Cleansing (`Healthcare_DW`):**
+  - **Smart Calendar Generation (`Dim_Date`):** Populated **6,574 daily records** (`2009-01-01` to `2026-12-31`) with integer `YYYYMMDD` Smart Keys (`Style 112`) to support both exact survey periods and annual PQI grains.
+  - **Geographic Standardization (`Dim_Geography`):** Merged and deduplicated **2,472 unique County/State pairs** across both datasets using `UPPER(TRIM(...))` and `UNION`, resolving casing mismatches (`ALBANY` vs. `Albany`) and filtering out `'Statewide'` aggregate rows to prevent double-counting.
+  - **Master Dimension Population:** Loaded **4,787 hospitals** (`Dim_Facility`), **107 survey measures** (`Dim_Measure`), and **21 clinical indicators** (`Dim_PQI_Measure`) with auto-incrementing Surrogate Keys (`IDENTITY(1,1)`).
 
 ### 📂 Repository Structure
 - `SQL_Scripts/01_Staging_Tables.sql` — DDL scripts for `Healthcare_staging` database and raw tables.
 - `SQL_Scripts/02_DataWarehouse_Tables.sql` — Star Schema DDL scripts for `Healthcare_DW` (Dimensions, Facts, Surrogate & Foreign Keys).
-- `SQL_Scripts/03_Staging_Validation_Queries.sql` — Data validation row-count checks and geographic profiling queries.
-- `Healthcare_ETL/` — Visual Studio SSIS solution containing Staging ETL packages.
+- `SQL_Scripts/03_Staging_Validation_Queries.sql` — Staging data validation row-count checks and geographic profiling queries.
+- `SQL_Scripts/04_Load_DW_Dimensions.sql` — T-SQL scripts populating and cleansing all 5 Data Warehouse Dimensions.
+- `SQL_Scripts/05_DW_Validation_Queries.sql` — Verification queries validating populated Data Warehouse Dimensions.
+- `Healthcare_ETL/` — Visual Studio SSIS solution containing ETL packages.
 
 ### 📊 Project Roadmap & Current Status
 - [x] **Phase 1:** Business problem definition, raw data profiling, and conceptual Star Schema design.
 - [x] **Phase 2:** Provisioning `Healthcare_staging` database and authoring DDL scripts.
-- [x] **Phase 3:** Developing SSIS ETL pipelines and completing Dataset 1 (HCAHPS) Staging ingestion:
-  - `fact_patient_survey`: **512,209** records loaded.
-  - `DIM_facility`: **4,787** unique healthcare facilities deduplicated and loaded.
-  - `Dim_Measure`: **107** unique survey measures deduplicated and loaded.
-- [x] **Phase 4:** Parsing and ingesting Dataset 2 (PQI Clinical Indicators) into Staging:
-  - `fact_inpatient_quality`: **14,112** clinical rate records loaded.
-  - `Dim_PQI_Measure`: **21** unique PQI clinical conditions deduplicated and loaded.
+- [x] **Phase 3:** Developing SSIS ETL pipelines and completing Dataset 1 (HCAHPS) Staging ingestion (`512,209` survey records, `4,787` facilities, `107` measures).
+- [x] **Phase 4:** Parsing and ingesting Dataset 2 (PQI Clinical Indicators) into Staging (`14,112` clinical records, `21` PQI conditions).
 - [x] **Phase 5A:** Designing and provisioning the core `Healthcare_DW` Star Schema tables and relationships.
-- [ ] **Phase 5B:** Populating `Healthcare_DW` Dimensions & Facts via SSIS (cleansing strings, filtering `'Statewide'`, standardizing casing, and performing Surrogate Key lookups) *(Next Step)*.
+- [x] **Phase 5B:** Populating and validating all 5 Data Warehouse Dimension tables (`Dim_Date`, `Dim_Geography`, `Dim_Facility`, `Dim_Measure`, `Dim_PQI_Measure`).
+- [ ] **Phase 5C:** Loading and cleansing Fact tables (`Fact_Inpatient_Quality` & `Fact_Patient_Survey`) via SSIS (`Conditional Split`, type casting, and Surrogate Key `Lookup`s) *(Next Step)*.
 - [ ] **Phase 6:** Developing the SSAS OLAP Cube and authoring MDX/DAX KPIs.
 - [ ] **Phase 7:** Building an interactive Power BI dashboard and automating workflows via SQL Server Agent.
 
@@ -78,8 +77,8 @@ The complete **Staging Layer (`Healthcare_staging`)** has been ingested and vali
 - **Data Visualization:** Power BI Desktop (*در دست توسعه*)
 - **Version Control:** Git & GitHub Desktop
 
-### 🏗️ معماری داده و چالش‌های مهندسی حل‌شده (فاز ۱ تا ۵-الف)
-لایه **Staging (`Healthcare_staging`)** برای هر دو مجموعه داده به طور کامل پیاده‌سازی و اعتبارسنجی شده و ساختار جداول مدل ستاره‌ای انبار داده اصلی (**`Healthcare_DW`**) نیز ساخته شده است:
+### 🏗️ معماری داده و چالش‌های مهندسی حل‌شده (فاز ۱ تا ۵-ب)
+لایه **Staging (`Healthcare_staging`)** برای هر دو مجموعه داده به طور کامل بارگذاری و اعتبارسنجی شده و تمام **۵ جدول بُعد** در انبار داده اصلی (**`Healthcare_DW`**) نیز پاکسازی و پر شده‌اند:
 
 - **حل چالش اختلاف دانه‌بندی (Granularity Mismatch):** طراحی معماری ستاره‌ای دو فکتی (`Fact_Patient_Survey` و `Fact_Inpatient_Quality`) که از طریق ابعاد مشترک جغرافیا (`Dim_Geography`) و زمان (`Dim_Date` با کلیدهای نقش‌محور برای تاریخ شروع و پایان) به یکدیگر متصل می‌شوند.
 - **طراحی و پیاده‌سازی لایه Staging (`Healthcare_staging`):**
@@ -88,28 +87,27 @@ The complete **Staging Layer (`Healthcare_staging`)** has been ingested and vali
   - **تبدیل استاندارد یونیکد:** استفاده از بلوک `Data Conversion` برای تبدیل جریان داده غیر یونیکد (`DT_STR`) به یونیکد (`DT_WSTR`).
   - **بهینه‌سازی حافظه و رفع گلوگاه Sort:** حذف ستون‌های متنی سنگین و غیرضروری از نقطه ورود (`Flat File Source`) پیش از ورود به بلوک مسدودکننده `Sort` که منجر به جلوگیری از سرریز حافظه (Disk Spooling) و کاهش زمان اجرای پکیج از بیش از ۲۰ دقیقه به **زیر ۱ ثانیه** شد.
   - **بارگذاری ایزوله و تکرارپذیر (Idempotency):** افزودن `Execute SQL Task` در سطح Control Flow (درون `Sequence Container`ها) برای اجرای دستور `TRUNCATE TABLE` پیش از هر بار اجرای پکیج.
-- **ساخت معماری انبار داده اصلی (`Healthcare_DW`):**
-  - ایجاد ۵ جدول بُعد (`Dim_Geography`، `Dim_Date`، `Dim_Facility`، `Dim_Measure`، `Dim_PQI_Measure`) با کلیدهای جایگزین خودکار (**Surrogate Keys**) و ۲ جدول حقایق (`Fact_Patient_Survey` و `Fact_Inpatient_Quality`) با انواع داده عددی پاکسازی‌شده و روابط کلید خارجی (`Foreign Keys`).
-  - پروفایلینگ داده‌های جغرافیایی بین دو فایل و شناسایی چالش‌های یکسان‌سازی حروف بزرگ/کوچک (`ALBANY` در برابر `Albany`) و سطرهای تجمیعی (`Statewide`).
+- **پاکسازی و بارگذاری جداول بُعد در انبار داده (`Healthcare_DW`):**
+  - **تولید تقویم هوشمند (`Dim_Date`):** ایجاد **۶,۵۷۴ رکورد روزانه** (`۲۰۰۹-۰۱-۰۱` تا `۲۰۲۶-۱۲-۳۱`) با کلیدهای عددی `YYYYMMDD` (کد فرمت `112`) جهت پشتیبانی هم‌زمان از بازه‌های نظرسنجی و گزارش‌های سالانه PQI.
+  - **یکسان‌سازی بُعد مشترک جغرافیا (`Dim_Geography`):** ادغام و یکتاسازی **۲,۴۷۲ شهرستان و ایالت** از هر دو دیتاسِت با استفاده از `UPPER(TRIM(...))` و `UNION`؛ حل مشکل تفاوت حروف بزرگ و کوچک (`ALBANY` در برابر `Albany`) و حذف سطرهای تجمیعی `'Statewide'` جهت جلوگیری از خطای دوبرشماری.
+  - **تکمیل ابعاد پایه:** بارگذاری **۴,۷۸۷ بیمارستان** (`Dim_Facility`)، **۱۰۷ شاخص نظرسنجی** (`Dim_Measure`) و **۲۱ شاخص بیماری** (`Dim_PQI_Measure`) همراه با کلیدهای جایگزین خودکار (`IDENTITY(1,1)`).
 
 ### 📂 ساختار فایل‌های مخزن (Repository Structure)
 - `SQL_Scripts/01_Staging_Tables.sql` — اسکریپت ساخت پایگاه داده و جداول لایه Staging.
 - `SQL_Scripts/02_DataWarehouse_Tables.sql` — اسکریپت ساخت مدل ستاره‌ای انبار داده (`Healthcare_DW`).
-- `SQL_Scripts/03_Staging_Validation_Queries.sql` — کوئری‌های کنترل کیفیت، شمارش رکوردها و پروفایلینگ جغرافیایی.
+- `SQL_Scripts/03_Staging_Validation_Queries.sql` — کوئری‌های کنترل کیفیت، شمارش رکوردها و پروفایلینگ جغرافیایی در Staging.
+- `SQL_Scripts/04_Load_DW_Dimensions.sql` — اسکریپت‌های پاکسازی و بارگذاری تمام ۵ جدول بُعد انبار داده.
+- `SQL_Scripts/05_DW_Validation_Queries.sql` — کوئری‌های تایید و اعتبارسنجی جداول بُعد انبار داده.
 - `Healthcare_ETL/` — پروژه Visual Studio شامل پکیج‌های SSIS.
 
 ### 📊 وضعیت فعلی پیشرفت پروژه (Roadmap & Status)
 - [x] **گام ۱:** تعریف سناریوی تجاری، تحلیل داده‌های خام و طراحی مدل مفهومی Star Schema
 - [x] **گام ۲:** ساخت پایگاه داده `Healthcare_staging` و اسکریپت‌های DDL جداول پایه
-- [x] **گام ۳:** توسعه پکیج ETL در SSIS و بارگذاری موفق دیتاسِت اول (HCAHPS) در لایه Staging:
-  - `fact_patient_survey`: **۵۱۲,۲۰۹** رکورد بارگذاری شد.
-  - `DIM_facility`: **۴,۷۸۷** بیمارستان یکتا استخراج و ثبت شد.
-  - `Dim_Measure`: **۱۰۷** شاخص نظرسنجی یکتا استخراج و ثبت شد.
-- [x] **گام ۴:** استخراج و بارگذاری دیتاسِت دوم (شاخص‌های بالینی PQI) در لایه Staging:
-  - `fact_inpatient_quality`: **۱۴,۱۱۲** رکورد نرخ بیماری بارگذاری شد.
-  - `Dim_PQI_Measure`: **۲۱** شاخص بیماری یکتا استخراج و ثبت شد.
-- [x] **گام ۵-الف:** طراحی و ساخت جداول ابعاد و حقایق در انبار داده اصلی (`Healthcare_DW`).
-- [ ] **گام ۵-ب:** انتقال و پاکسازی داده‌ها از Staging به `Healthcare_DW` با SSIS (حذف `Statewide`، تبدیل متن به عدد و جایگذاری Surrogate Keyها) *(ایستگاه بعدی)*.
+- [x] **گام ۳:** توسعه پکیج ETL در SSIS و بارگذاری موفق دیتاسِت اول (HCAHPS) در لایه Staging (`۵۱۲,۲۰۹` رکورد نظرسنجی، `۴,۷۸۷` بیمارستان، `۱۰۷` شاخص)
+- [x] **گام ۴:** استخراج و بارگذاری دیتاسِت دوم (شاخص‌های بالینی PQI) در لایه Staging (`۱۴,۱۱۲` رکورد بالینی، `۲۱` شاخص بیماری)
+- [x] **گام ۵-الف:** طراحی و ساخت جداول ابعاد و حقایق در انبار داده اصلی (`Healthcare_DW`)
+- [x] **گام ۵-ب:** پر کردن و اعتبارسنجی تمام ۵ جدول بُعد انبار داده (`Dim_Date`، `Dim_Geography`، `Dim_Facility`، `Dim_Measure`، `Dim_PQI_Measure`)
+- [ ] **گام ۵-پ:** بارگذاری و پاکسازی جدول‌های حقایق (`Fact_Inpatient_Quality` و `Fact_Patient_Survey`) در SSIS با حذف `Statewide` و جایگذاری Surrogate Keyها *(ایستگاه بعدی)*
 - [ ] **گام ۶:** ساخت مکعب تحلیلی (Cube) در SSAS و تعریف KPIها
 - [ ] **گام ۷:** طراحی داشبورد مدیریتی در Power BI و زمان‌بندی خودکار با SQL Server Agent
 
