@@ -1,0 +1,1650 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/10/2026 2:43:57 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-10JTRBH"
+  DTS:CreatorName="DESKTOP-10JTRBH\my pc"
+  DTS:DTSID="{C43D5B7A-B2E9-4C93-9BB7-4EC9D4F68BBE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{1C85DE82-2541-4239-8E94-86F781946D4A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{19C82E06-431A-4D09-A155-013F63FE77C6}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{34E17CF5-CB6D-4E92-BF47-9F5C0DCF0851}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{6C3660DB-9B43-46CF-AC4F-1D724AD53A2E}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE [dbo].[fact_inpatient_quality];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Load Fact PQI"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{D16C9B50-CA26-401B-9F4C-862F8FAFCDFC}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Fact PQI"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Sequence Container\Load Fact PQI\Data Conversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="Data Conversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input].Columns[Year]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="Year"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Year]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input].Columns[Software Version]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="Software Version"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Software Version]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input].Columns[Patient County]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="Patient County"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Patient County]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input].Columns[PQI Number]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="PQI Number"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input].Columns[Observed Rate Per 100,000 People]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="Observed Rate Per 100,000 People"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Observed Rate Per 100,000 People]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input].Columns[Expected Rate Per 100,000 People]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="Expected Rate Per 100,000 People"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Expected Rate Per 100,000 People]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Year]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Year]"
+                          name="Copy of Year"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Year]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Software Version]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Software Version]"
+                          name="Copy of Software Version"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Software Version]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Patient County]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Patient County]"
+                          name="Copy of Patient County"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Patient County]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]"
+                          name="Copy of PQI Number"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Observed Rate Per 100,000 People]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Observed Rate Per 100,000 People]"
+                          name="Copy of Observed Rate Per 100,000 People"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Observed Rate Per 100,000 People]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Expected Rate Per 100,000 People]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Expected Rate Per 100,000 People]"
+                          name="Copy of Expected Rate Per 100,000 People"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Expected Rate Per 100,000 People]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sequence Container\Load Fact PQI\Flat File Source"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="1033"
+                  name="Flat File Source"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Connections[FlatFileConnection]"
+                      connectionManagerID="{2B45FF6D-E77A-4D39-99A2-05088CAA9DD0}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[data_hospital_inpatient]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Year]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Year]"
+                          name="Year"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Software Version]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Software Version]"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Software Version]"
+                          name="Software Version"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Patient County]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Patient County]"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Patient County]"
+                          name="Patient County"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Number]"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]"
+                          name="PQI Number"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Observed Rate Per 100,000 People]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Observed Rate Per 100,000 People]"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Observed Rate Per 100,000 People]"
+                          name="Observed Rate Per 100,000 People"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Expected Rate Per 100,000 People]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Expected Rate Per 100,000 People]"
+                          length="100"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].Columns[Expected Rate Per 100,000 People]"
+                          name="Expected Rate Per 100,000 People"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Year" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Software Version]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Software Version" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Patient County]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Patient County" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Number]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="PQI Number" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="PQI Name" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Observed Rate Per 100,000 People]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Observed Rate Per 100,000 People" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Expected Rate Per 100,000 People]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Expected Rate Per 100,000 People" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="1252"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[fact_inpatient_quality]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{6C3660DB-9B43-46CF-AC4F-1D724AD53A2E}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[localhost.Healthcare_staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Observed Rate Per 100,000 People]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="Copy of Observed Rate Per 100,000 People"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[observed_rate]"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Observed Rate Per 100,000 People]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Expected Rate Per 100,000 People]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="Copy of Expected Rate Per 100,000 People"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[expected_rate]"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Expected Rate Per 100,000 People]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Year]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="Copy of Year"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[year]"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Year]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Software Version]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="Copy of Software Version"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[software_version]"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Software Version]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Patient County]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="Copy of Patient County"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[patient_county]"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Patient County]" />
+                        <inputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of PQI Number]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="Copy of PQI Number"
+                          externalMetadataColumnId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PQI_number]"
+                          lineageId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[year]"
+                          dataType="wstr"
+                          length="100"
+                          name="year" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[software_version]"
+                          dataType="wstr"
+                          length="100"
+                          name="software_version" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[patient_county]"
+                          dataType="wstr"
+                          length="100"
+                          name="patient_county" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PQI_number]"
+                          dataType="wstr"
+                          length="100"
+                          name="PQI_number" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[observed_rate]"
+                          dataType="wstr"
+                          length="100"
+                          name="observed_rate" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[expected_rate]"
+                          dataType="wstr"
+                          length="100"
+                          name="expected_rate" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Sequence Container\Load Fact PQI.Paths[Data Conversion Output]"
+                  endId="Package\Sequence Container\Load Fact PQI\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\Sequence Container\Load Fact PQI\Data Conversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\Sequence Container\Load Fact PQI.Paths[Flat File Source Output]"
+                  endId="Package\Sequence Container\Load Fact PQI\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Sequence Container\Load Fact PQI\Flat File Source.Outputs[Flat File Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{E823CDA3-671F-4092-820A-45C615D9BEDA}"
+          DTS:From="Package\Sequence Container\Execute SQL Task"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Sequence Container\Load Fact PQI" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container 1"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{912F4654-B243-4596-88F1-9FC9863DB5C7}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container 1">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container 1\Execute SQL Task"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{605969DD-B775-44C0-9EEE-A3055AA27946}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{6C3660DB-9B43-46CF-AC4F-1D724AD53A2E}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE [dbo].[Dim_PQI_Measure];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container 1\Load Dim PQI dimension"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{6DCB052B-531C-4A56-A8A1-49A409C402C5}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load Dim PQI dimension"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="Data Conversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Inputs[Data Conversion Input].Columns[PQI Number]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="PQI Number"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]" />
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Inputs[Data Conversion Input].Columns[PQI Name]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="PQI Name"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Name]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="500"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]"
+                          name="Copy of PQI Number"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="500"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Name]"
+                          name="Copy of PQI Name"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Name]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="1033"
+                  name="Flat File Source"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Connections[FlatFileConnection]"
+                      connectionManagerID="{2B45FF6D-E77A-4D39-99A2-05088CAA9DD0}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[data_hospital_inpatient]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Number]"
+                          length="100"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]"
+                          name="PQI Number"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Name]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Name]"
+                          length="100"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Name]"
+                          name="PQI Name"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Year" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Software Version]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Software Version" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Patient County]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Patient County" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Number]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="PQI Number" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PQI Name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="PQI Name" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Observed Rate Per 100,000 People]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Observed Rate Per 100,000 People" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Expected Rate Per 100,000 People]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="Expected Rate Per 100,000 People" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="1252"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[Dim_PQI_Measure]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{6C3660DB-9B43-46CF-AC4F-1D724AD53A2E}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[localhost.Healthcare_staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of PQI Number]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="Copy of PQI Number"
+                          cachedSortKeyPosition="1"
+                          externalMetadataColumnId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PQI_number]"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[Copy of PQI Number]" />
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of PQI Name]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="Copy of PQI Name"
+                          externalMetadataColumnId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PQI_name]"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[Copy of PQI Name]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PQI_number]"
+                          dataType="wstr"
+                          length="100"
+                          name="PQI_number" />
+                        <externalMetadataColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PQI_name]"
+                          dataType="wstr"
+                          length="100"
+                          name="PQI_name" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort"
+                  componentClassID="Microsoft.Sort"
+                  contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+                  name="Sort"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                      name="EliminateDuplicates">true</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the maximum number of threads to use for sorting."
+                      expressionType="Notify"
+                      name="MaximumThreads">-1</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Inputs[Sort Input]"
+                      name="Sort Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Inputs[Sort Input].Columns[PQI Number]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="PQI Number"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">0</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Inputs[Sort Input].Columns[PQI Name]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="100"
+                          cachedName="PQI Name"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Name]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">0</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Inputs[Sort Input].Columns[Copy of PQI Number]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="Copy of PQI Number"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Inputs[Sort Input].Columns[Copy of PQI Name]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="Copy of PQI Name"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Name]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">0</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output]"
+                      isSorted="true"
+                      name="Sort Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[PQI Number]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[PQI Number]"
+                          name="PQI Number">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Number]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[PQI Name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[PQI Name]"
+                          name="PQI Name">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output].Columns[PQI Name]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[Copy of PQI Number]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[Copy of PQI Number]"
+                          name="Copy of PQI Number"
+                          sortKeyPosition="1">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Number]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[Copy of PQI Name]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output].Columns[Copy of PQI Name]"
+                          name="Copy of PQI Name">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of PQI Name]}</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension.Paths[Data Conversion Output]"
+                  endId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Inputs[Sort Input]"
+                  name="Data Conversion Output"
+                  startId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension.Paths[Flat File Source Output]"
+                  endId="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source.Outputs[Flat File Source Output]" />
+                <path
+                  refId="Package\Sequence Container 1\Load Dim PQI dimension.Paths[Sort Output]"
+                  endId="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Sort Output"
+                  startId="Package\Sequence Container 1\Load Dim PQI dimension\Sort.Outputs[Sort Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container 1.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{E8F8BBAB-C251-4253-AA57-E7FFB178C1A1}"
+          DTS:From="Package\Sequence Container 1\Execute SQL Task"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Sequence Container 1\Load Dim PQI dimension" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{200B354D-7E47-4491-9FDC-5CA40F8586EF}"
+      DTS:From="Package\Sequence Container"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Sequence Container 1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Sequence Container\Execute SQL Task"
+          TopLeft="28,6.79999993801118" />
+        <EdgeLayout
+          Id="Package\Sequence Container.PrecedenceConstraints[Constraint]"
+          TopLeft="107.520833235545,49.4666666046778">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.0333296759925"
+              Start="0,0"
+              End="0,26.5333296759925">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5333296759925" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Sequence Container\Load Fact PQI"
+          TopLeft="32.3749998044224,83.4999962806703" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="302,196"
+          Size="302,239.333333333334"
+          Id="Package\Sequence Container"
+          TopLeft="51.8749976810067,49.3999976444245" />
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Sequence Container 1\Execute SQL Task"
+          TopLeft="43.4999744817623,14.1388821217751" />
+        <NodeLayout
+          Size="196.666666666667,42.6666666666667"
+          Id="Package\Sequence Container 1\Load Dim PQI dimension"
+          TopLeft="27.8333089326829,120.222213130527" />
+        <EdgeLayout
+          Id="Package\Sequence Container 1.PrecedenceConstraints[Constraint]"
+          TopLeft="125.833308373889,56.8055487884418">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63.4166643420856"
+              Start="0,0"
+              End="0,55.9166643420856">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.9166643420856" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="282,217.333333333334"
+          Size="282,260"
+          Id="Package\Sequence Container 1"
+          TopLeft="513.541643709566,42.5277762797145" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="353.874997681007,170.797220295403">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="159.666646028559,0"
+              Start="0,0"
+              End="152.166646028559,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="152.166646028559,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Sequence Container\Load Fact PQI">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Sequence Container\Load Fact PQI\OLE DB Destination"
+          TopLeft="460.624979408458,39.6499981093408" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\Sequence Container\Load Fact PQI\Data Conversion"
+          TopLeft="262.499988265336,38.9999981403352" />
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Sequence Container\Load Fact PQI\Flat File Source"
+          TopLeft="68.1249969545752,41.5999980163575" />
+        <EdgeLayout
+          Id="Package\Sequence Container\Load Fact PQI.Paths[Flat File Source Output]"
+          TopLeft="220.124996954575,61.6333314116797">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="42.3749913107608,0"
+              Start="0,0"
+              End="34.8749913107608,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="34.8749913107608,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container\Load Fact PQI.Paths[Data Conversion Output]"
+          TopLeft="419.833321598669,60.6583314581713">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40.7916578097886,0"
+              Start="0,0"
+              End="33.2916578097886,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="33.2916578097886,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Sequence Container\Load Fact PQI\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Sequence Container 1\Load Dim PQI dimension">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Sequence Container 1\Load Dim PQI dimension\Flat File Source"
+          TopLeft="160.999995201826,87.9999973773957" />
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\Sequence Container 1\Load Dim PQI dimension\Data Conversion"
+          TopLeft="348.99998959899,90.9999972879887" />
+        <NodeLayout
+          Size="172,50.6666666666667"
+          Id="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination"
+          TopLeft="711.999978780747,86.999997407198" />
+        <EdgeLayout
+          Id="Package\Sequence Container 1\Load Dim PQI dimension.Paths[Flat File Source Output]"
+          TopLeft="312.999995201826,110.833330666026">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35.9999943971636,0"
+              Start="0,0"
+              End="28.4999943971636,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="28.4999943971636,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="98.6666666666667,42.6666666666667"
+          Id="Package\Sequence Container 1\Load Dim PQI dimension\Sort"
+          TopLeft="570.999982982874,95.9999971389771" />
+        <EdgeLayout
+          Id="Package\Sequence Container 1\Load Dim PQI dimension.Paths[Data Conversion Output]"
+          TopLeft="506.333322932323,114.833330546816">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.6666600505511,0"
+              Start="0,0"
+              End="57.1666600505511,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="57.1666600505511,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Sequence Container 1\Load Dim PQI dimension.Paths[Sort Output]"
+          TopLeft="669.666649649541,114.833330606421">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="42.333329131206,0"
+              Start="0,0"
+              End="34.833329131206,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="34.833329131206,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Sequence Container 1\Load Dim PQI dimension\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
