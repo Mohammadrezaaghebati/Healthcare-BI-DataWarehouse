@@ -2,8 +2,9 @@
    Project:     Healthcare BI & Data Warehouse (HCAHPS & PQI Analytics)
    Layer:       Data Warehouse Layer - Data Validation
    Database:    Healthcare_DW
-   Description: Verification queries confirming accurate row counts and 
-                data integrity across all 5 populated Dimension tables.
+   Description: Verification queries confirming accurate row counts, 
+                surrogate key integrity, and Star Schema joins across 
+                populated Dimension and Fact tables.
 ============================================================================ */
 
 USE [Healthcare_DW];
@@ -30,8 +31,41 @@ SELECT 'Dim_Facility',                 COUNT(*)               FROM [dbo].[Dim_Fa
 GO
 
 /* ----------------------------------------------------------------------------
-   2. Spot-Check Conformed Dimensions
+   2. Fact Table Row Count Validation
+   Expected Result:
+   - Fact_Inpatient_Quality: 13,888 rows 
+     (14,112 Staging rows minus 224 filtered 'Statewide' aggregate rows)
 ---------------------------------------------------------------------------- */
-SELECT TOP 10 * FROM [dbo].[Dim_Date] ORDER BY [DateKey];
-SELECT TOP 15 * FROM [dbo].[Dim_Geography] ORDER BY [County], [State];
+SELECT 'Fact_Inpatient_Quality' AS TableName, COUNT(*) AS [RowCount] 
+FROM [dbo].[Fact_Inpatient_Quality];
+GO
+
+/* ----------------------------------------------------------------------------
+   3. Spot-Check Raw Fact Table (Numeric Surrogate Keys & Decimal Rates)
+---------------------------------------------------------------------------- */
+SELECT TOP 15 * 
+FROM [dbo].[Fact_Inpatient_Quality];
+GO
+
+/* ----------------------------------------------------------------------------
+   4. End-to-End Star Schema Join Validation (Fact_Inpatient_Quality)
+   Verifies referential integrity across Fact_Inpatient_Quality and its 
+   3 connected Dimensions: Dim_Date, Dim_Geography, and Dim_PQI_Measure.
+---------------------------------------------------------------------------- */
+SELECT TOP 15
+    DD.[Year],
+    DG.[County],
+    DG.[State],
+    DM.[PQI_number],
+    DM.[PQI_Name],
+    IQ.[Observed_Rate],
+    IQ.[Expected_Rate]
+FROM [dbo].[Fact_Inpatient_Quality] AS IQ
+INNER JOIN [dbo].[Dim_PQI_Measure] AS DM
+    ON IQ.[PQIMeasureKey] = DM.[PQIMeasureKey]
+INNER JOIN [dbo].[Dim_Geography] AS DG
+    ON IQ.[GeographyKey] = DG.[GeographyKey]
+INNER JOIN [dbo].[Dim_Date] AS DD
+    ON IQ.[DateKey] = DD.[DateKey]
+ORDER BY DD.[Year] DESC, DG.[County];
 GO
